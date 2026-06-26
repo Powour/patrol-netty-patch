@@ -20,3 +20,5 @@ Verified: `harness_smoke_test` and `patrol_mcp` both pass on the Android emulato
 ## Lifecycle
 
 Interim. The clean fix is an upstream PR to make the server engine configurable (default KtorCIO, opt-in Netty); when that lands and releases, drop this override and bump `patrol`.
+
+**If you need a newer Patrol before the upstream PR lands:** the override pins the app to this snapshot, so it won't pull newer Patrol versions on its own — regenerate the snapshot. This repo is a flat snapshot of the *published* package (not a monorepo fork, so deps resolve cleanly), so: take the new published `patrol` version, re-apply the two edits under "The change" above, push to a new branch/tag, and repoint the app's `dependency_override` ref at it (the app currently pins `ref: main`). Do **not** patch Patrol in pub-cache — that's lost on the next `pub get`.
